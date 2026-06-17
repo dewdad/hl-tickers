@@ -137,7 +137,7 @@ type universeListing struct {
 	Coin           string `json:"coin"`
 	Display        string `json:"display"`
 	Dex            string `json:"dex"`
-	Kind           string `json:"kind"`
+	Kind           string `json:"asset_kind"`
 	SzDecimals     int    `json:"sz_decimals"`
 	InstrumentType string `json:"instrument_type"`
 }
@@ -188,7 +188,7 @@ type quoteRow struct {
 	OraclePxError  *string `json:"oracle_px_error,omitempty"`
 	PrevDayPx      float64 `json:"prev_day_px"`
 	ChangePct      float64 `json:"change_pct"`
-	Kind           string  `json:"kind,omitempty"`
+	Kind           string  `json:"asset_kind,omitempty"`
 	InstrumentType string  `json:"instrument_type,omitempty"`
 	Source         string  `json:"source"`
 	ObservedAtMs   int64   `json:"observed_at_ms"`
@@ -274,7 +274,7 @@ type snapshotRow struct {
 	Funding        float64 `json:"funding"`
 	DayNtlVolume   float64 `json:"day_ntl_volume"`
 	Premium        float64 `json:"premium"`
-	Kind           string  `json:"kind"`
+	Kind           string  `json:"asset_kind"`
 	InstrumentType string  `json:"instrument_type"`
 	Dex            string  `json:"dex"`
 }
