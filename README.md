@@ -85,6 +85,35 @@ In the selected asset view: `t` cycles the chart timeframe, `f` favourites, `r` 
 3. **Aliases** — names mapped to coins: `OIL→xyz:CL`, `SPX→xyz:SP500`,
    `GOLD→xyz:GOLD`, `PEPE→kPEPE`, …
 
+## CLI (`hltick`) — JSON market data for agent tooling
+
+`cmd/hltick/` builds a separate, headless binary that exposes the `TUI/hl/`
+SDK as JSON-emitting subcommands. It is the integration surface for scripts,
+agents, and Python wrappers that need HyperLiquid data without running the
+TUI.
+
+```sh
+go build -o ~/.local/bin/hltick ./cmd/hltick
+hltick --help
+```
+
+Every response carries a schema-versioned envelope (`schema_version: "1"`,
+`source`, `observed_at_ms`). Failures emit a JSON error envelope and exit
+non-zero — never silent zeros.
+
+| Subcommand | Description |
+|---|---|
+| `hltick universe` | Every listing (native crypto + HIP-3 builder dexes) with kind + instrument_type |
+| `hltick quote SYM [SYM...]` | Snapshot mid / mark / oracle / change% per symbol |
+| `hltick snapshot SYM` | Per-symbol full snapshot (mark, oracle, OI, funding, volume) |
+| `hltick candles SYM --interval 1h --hours 24` | OHLCV history |
+| `hltick stream --duration 30s --symbols BTC,ETH` | WS allMids JSONL stream (best-effort) |
+| `hltick wallet 0x…` | Public wallet positions + PnL via clearinghouseState |
+
+Numeric parsing uses `strconv.ParseFloat` with explicit error reporting:
+malformed values surface as `<field>_error` strings instead of being
+silently coerced to zero.
+
 ## Configuration
 
 State is written to `~/.config/hl-tickers/config.yaml`. No database
